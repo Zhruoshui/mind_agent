@@ -6,6 +6,8 @@
 
 本项目是一个智能测试辅助工具，能够根据软件需求描述和背景信息，自动生成结构化的测试文档。系统采用思维导图驱动的方式，通过多阶段 AI Agent 协作，从测试项分析、测试点生成到完整测试文档输出，实现测试用例设计的自动化。
 
+该项目结合了现代 AI 技术（大语言模型）与软件测试最佳实践，旨在提高测试文档编写的效率和质量。
+
 ## ✨ 核心特性
 
 - 🤖 **AI 驱动**: 基于 LangChain 和 LangGraph 构建的智能工作流
@@ -18,17 +20,18 @@
 ## 🏗️ 项目结构
 
 ```
-test_system/
-├── readme.md                    # 项目说明文档
+mind_workflow/
 ├── requirements.txt             # Python 依赖包
-├── doc/                         # 文档目录（待完善）
+├── doc/                         # 文档目录
 ├── flowchart/                   # 流程图
 │   ├── 上下文管理过程.drawio    # 上下文管理流程图
 │   └── 整体架构.drawio          # 系统整体架构图
 ├── module-1/                    # 核心模块
-│   ├── mind.ipynb              # 主要 Jupyter Notebook
+│   ├── mind.ipynb              # 测试点生成示例
+│   ├── testcase.ipynb          # 测试用例生成示例
 │   └── states/                  # 状态存储目录
 │       └── test_item_1/         # 测试项状态文件
+│           └── n2-5/           # 测试数据存储
 └── output/                      # 输出目录
     └── test_document.md         # 生成的测试文档示例
 ```
@@ -46,7 +49,7 @@ test_system/
 1. **克隆项目**
 ```bash
 git clone <repository-url>
-cd test_system
+cd mind_workflow
 ```
 
 2. **安装依赖**
@@ -62,9 +65,11 @@ pip install -r requirements.txt
 # OpenAI API 配置
 OPENAI_API_KEY=your_api_key_here
 OPENAI_API_BASE=https://api.openai.com/v1
-MODEL_NAME=
+MODEL_NAME=gpt-4-turbo  # 或其他支持的模型
 
-
+# LangSmith（可选）
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=your_langsmith_key
 ```
 
 4. **启动 Jupyter Notebook**
@@ -90,17 +95,22 @@ jupyter notebook module-1/mind.ipynb
 - **测试项名称**: 不能为空，长度 1-100 字符
 - **软件需求/背景描述**: 至少 25 个词，内容要充分
 - **格式建议**:
-  - 使用 Markdown 格式
-  - 避免复杂表格
-  - 提供清晰的逻辑描述
-  - 模型越小，需要的描述越详细
+  - 使用清晰的文本描述
+  - 避免复杂的非结构化内容
+  - 提供明确的功能和场景说明
+  - 包含边界条件和特殊情况
 
 ### 输出说明
 
-生成的测试文档包含以下部分：
-- 测试概述
-- 测试点详解（包含测试工具、方法、数据、验证方案）
-- 测试元数据（生成时间、测试项 ID 等）
+生成的测试文档通常包含以下部分：
+
+- **测试概述**: 对测试项的整体描述和目标
+- **测试点详解**: 每个测试点的详细说明，包括：
+  - 测试目标和范围
+  - 测试方法和工具
+  - 测试数据和场景
+  - 验证方案和预期结果
+- **测试元数据**: 生成时间、测试项 ID、版本信息等
 
 ## 🔧 技术栈
 
@@ -134,6 +144,25 @@ jupyter notebook module-1/mind.ipynb
 6. **上下文管理**: 在整个过程中维护和传递上下文信息
 
 详细架构请参考 `flowchart/` 目录中的流程图。
+
+## 📚 文件说明
+
+| 文件 | 说明 |
+|------|------|
+| `mind.ipynb` | 主工作流 Notebook，包含完整的测试文档生成流程 |
+| `testcase.ipynb` | 测试用例示例和参考实现 |
+| `上下文管理过程.drawio` | 上下文管理的详细流程图 |
+| `整体架构.drawio` | 系统整体架构和模块关系图 |
+| `test_document.md` | 生成的测试文档示例输出 |
+
+## 💡 最佳实践
+
+- **详细的需求描述**: 提供越详细的需求说明，生成的测试点就越准确
+- **合理的测试项划分**: 将大功能分解为多个相对独立的测试项
+- **迭代改进**: 根据生成结果调整输入，不断优化
+- **保存中间状态**: 系统会自动保存状态到 `states/` 目录，便于追踪和调试
+
+
 
 
 

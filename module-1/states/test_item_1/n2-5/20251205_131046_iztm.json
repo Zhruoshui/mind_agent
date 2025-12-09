@@ -1,0 +1,55 @@
+{
+  "state_id": "20251205_131046_iztm",
+  "test_item_id": 1,
+  "test_point_node_id": "n2-5",
+  "current_node_id": "n6-5",
+  "test_input": {
+    "test_item_name": "OTA 固件远程升级",
+    "software_requirements": "管理员上传新固件（.bin 文件）后，应能选择目标设备群组并启动升级任务。\n仅“在线”且当前固件版本低于目标版本的设备才应被纳入升级队列。\n设备接收升级指令后，应在空闲时段（如凌晨 2:00–4:00）自动下载并重启应用新固件。\n升级成功后，设备上报的新固件版本号应与目标版本一致；失败时应记录错误码并标记为“升级失败”。",
+    "background_story": "为降低现场维护成本，平台需支持对在线设备批量推送固件更新。"
+  },
+  "schema_version": "1.0",
+  "mindmap_checksum": "5a59e91994c332f1f1e8e6344ff3521264525856f156d086ecbab643621fc1bd",
+  "mode": "single",
+  "status": "active",
+  "created_at": "2025-12-05T13:10:46.681701",
+  "last_updated": "2025-12-05T13:11:07.165312",
+  "history": [
+    {
+      "timestamp": "2025-12-05T13:10:57.746251",
+      "change": {
+        "node_id": "n3-5",
+        "before": null,
+        "after": "Postman + JMeter"
+      },
+      "description": "生成第 3 层：使用的测试工具"
+    },
+    {
+      "timestamp": "2025-12-05T13:11:00.814624",
+      "change": {
+        "node_id": "n4-5",
+        "before": null,
+        "after": "模拟设备状态与时间窗口测试"
+      },
+      "description": "生成第 4 层：测试方法"
+    },
+    {
+      "timestamp": "2025-12-05T13:11:04.194973",
+      "change": {
+        "node_id": "n5-5",
+        "before": null,
+        "after": "构造设备状态与时间窗口数据"
+      },
+      "description": "生成第 5 层：测试数据生成与注入方法"
+    },
+    {
+      "timestamp": "2025-12-05T13:11:07.165322",
+      "change": {
+        "node_id": "n6-5",
+        "before": null,
+        "after": "捕获设备升级状态与日志"
+      },
+      "description": "生成第 6 层：测试结果捕获方法"
+    }
+  ]
+}
